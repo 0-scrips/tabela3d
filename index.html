@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tabela Periódica 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="cena-3d"></div>
+
+  <div class="ui-overlay">
+    <!-- Relógio no Canto Superior Direito -->
+    <div class="painel-relogio">
+      <span class="ponto-status-relogio"></span>
+      <span id="relogio-digital">00:00:00</span>
+    </div>
+
+    <!-- Topo Centralizado: Símbolo e Nome do Elemento -->
+    <header class="topo-central">
+      <div id="simbolo-topo" class="simbolo-destaque">H</div>
+      <h1 id="titulo-elemento" class="nome-destaque">HIDROGÊNIO</h1>
+    </header>
+
+    <!-- Painéis Laterais (Esquerda: Fundamentos Atômicos | Direita: Usos Notáveis) -->
+    <section class="paineis-meio">
+      <div class="painel-lateral painel-esquerdo">
+        <h2 class="titulo-painel">Fundamentos Atômicos</h2>
+        <div id="fundamentos-atomicos" class="colunas-dados"></div>
+      </div>
+
+      <div class="coluna-direita">
+        <div class="painel-lateral painel-direito">
+          <h2 class="titulo-painel">Usos Notáveis</h2>
+          <ul id="usos-notaveis" class="lista-usos"></ul>
+        </div>
+
+        <div class="painel-lateral painel-espectro">
+          <h2 class="titulo-painel">Espectro de Luz</h2>
+          <canvas id="canvas-espectro" width="320" height="44"></canvas>
+          <div class="escala-espectro">
+            <span>380 nm</span>
+            <span>550 nm</span>
+            <span>750 nm</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Grade de 18 Colunas com os 118 Elementos -->
+    <div id="lista-elementos" class="grid-elementos"></div>
+  </div>
+
+  <!-- Modal Sci-Fi de Definições dos Fundamentos Atômicos -->
+  <div id="modal-conceito" class="modal-overlay oculto" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <div class="modal-caixa">
+      <header class="modal-cabecalho">
+        <h3 id="modal-titulo" class="modal-titulo">Nº ATÔMICO</h3>
+        <button type="button" id="modal-fechar" class="modal-btn-fechar" aria-label="Fechar modal">X</button>
+      </header>
+      <p id="modal-descricao" class="modal-texto"></p>
+    </div>
+  </div>
+
+  <!-- Three.js Core + Post-Processing para UnrealBloomPass -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+  <script src="dados.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
